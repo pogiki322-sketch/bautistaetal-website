@@ -1507,6 +1507,12 @@ function updateLandingUI() {
   const data = LANDING_DATA[inst];
   if (!data) return;
   
+  // Update logo dynamically
+  const landingLogo = document.getElementById('landing-logo');
+  if (landingLogo) {
+    landingLogo.src = inst === 'balli' ? 'bst-logo.jpg' : 'mif-logo.jpg';
+  }
+  
   // Update copy and labels
   const badgeInst = document.getElementById('badge-inst');
   if (badgeInst) badgeInst.textContent = data.name;
