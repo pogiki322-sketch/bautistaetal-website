@@ -1510,7 +1510,15 @@ function updateLandingUI() {
   // Update logo dynamically
   const landingLogo = document.getElementById('landing-logo');
   if (landingLogo) {
-    landingLogo.src = inst === 'balli' ? 'bst-logo.jpg' : 'mif-logo.jpg';
+    if (inst === 'balli') {
+      landingLogo.textContent = 'BST';
+      landingLogo.style.background = 'linear-gradient(135deg,#0B1F4B,#1e4494)';
+      landingLogo.style.color = '#fff';
+    } else {
+      landingLogo.textContent = 'MIF';
+      landingLogo.style.background = 'linear-gradient(135deg,#1a1a1a,#333)';
+      landingLogo.style.color = '#00FF00';
+    }
   }
   
   // Update copy and labels
