@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TESDAConnect — TESDA Training Operations Workflow Support System for Balli School of Technology and Mamburao Integrated Farm" />
+  <meta name="theme-color" content="#0B1F4B" />
+  <title>TESDAConnect | Balli School of Technology & Mamburao Integrated Farm</title>
+  
+  <!-- TESDA Favicon -->
+  <link rel="icon" type="image/png" href="https://logodix.com/logo/1678423.png" />
+  
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <!-- PWA manifest inline -->
+  <link rel="manifest" href="data:application/json,{&quot;name&quot;:&quot;TESDAConnect&quot;,&quot;short_name&quot;:&quot;TESDAConnect&quot;,&quot;theme_color&quot;:&quot;#0B1F4B&quot;,&quot;background_color&quot;:&quot;#F0F4FA&quot;,&quot;display&quot;:&quot;standalone&quot;}" />
+</head>
+<body>
+
+<!-- ═════════════════════════════════════════════════════════
+     LANDING PAGE
+═════════════════════════════════════════════════════════ -->
+<div id="landing-screen" class="visible theme-mamburao">
+
+  <!-- Glowing background blobs -->
+  <div class="landing-glow-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <div class="landing-hero-bg">
+    <header class="landing-header">
+      <div class="landing-brand">
+        <img src="https://logodix.com/logo/1678423.png" alt="TESDA" />
+        <span>TESDA<strong>Connect</strong></span>
+      </div>
+      
+      <!-- Premium Switcher (Interactive toggle) -->
+      <div class="inst-switcher-wrap">
+        <span class="switcher-label">Institution:</span>
+        <div class="inst-switcher">
+          <button class="switch-btn" id="sw-balli" onclick="setLandingInstitution('balli')">Balli Tech</button>
+          <button class="switch-btn active" id="sw-mamburao" onclick="setLandingInstitution('mamburao')">Mamburao Farm</button>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:1rem">
+        <!-- Live Offline / Online status simulator -->
+        <div class="landing-sim-pill online" id="landing-sim-pill" onclick="toggleLandingSyncSim()" title="Click to simulate Online / Offline sync engine">
+          <span class="sim-dot"></span>
+          <span class="sim-text">Sync: Online</span>
+        </div>
+        <button class="btn btn-primary btn-sign-in" onclick="document.getElementById('landing-screen').classList.remove('visible'); document.getElementById('login-screen').classList.add('visible');">Sign In →</button>
+      </div>
+    </header>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="badge-institution" id="badge-inst">Mamburao Integrated Farm</div>
+        <h1>Streamlining <span class="gold-word">TESDA</span> Training<br>Operations</h1>
+        <p>A complete offline-capable progressive web application tailored for registration, schedule coordination, and real-time training analytics.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="document.getElementById('landing-screen').classList.remove('visible'); document.getElementById('login-screen').classList.add('visible');">Get Started →</button>
+          <a href="#features-section" class="btn btn-outline btn-lg">Explore Features ↓</a>
+        </div>
+
+        <!-- Stats bar -->
+        <div class="landing-stats">
+          <div class="stat-item">
+            <div class="stat-num" id="stat-trainees">0</div>
+            <div class="stat-lbl">Trainees Enrolled</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="stat-batches">0</div>
+            <div class="stat-lbl">Active Batches</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="stat-courses">0</div>
+            <div class="stat-lbl" id="stat-courses-lbl">Agro Courses</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="stat-offline">0%</div>
+            <div class="stat-lbl">Offline Ready</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Mockup Dashboard -->
+      <div class="hero-mockup">
+        <div class="mockup-card">
+          <div class="mockup-header">
+            <div class="mockup-dots"><span></span><span></span><span></span></div>
+            <div class="mockup-title">TESDAConnect Decision &amp; Sync Engine</div>
+            <div class="mockup-badge online" id="mockup-sync-badge">ONLINE</div>
+          </div>
+          <div class="mockup-body">
+            <!-- Sync Sync status indicator -->
+            <div class="mockup-sync-status">
+              <div class="sync-icon-spin" id="mockup-sync-icon">🔄</div>
+              <div>
+                <h4 id="mockup-sync-title">Sync Engine active</h4>
+                <p id="mockup-sync-desc">LocalStorage synchronized with central cloud repository</p>
+              </div>
+            </div>
+
+            <!-- Decision Support Logs -->
+            <div class="mockup-section">
+              <div class="mockup-sec-title">Decision Support &amp; Engine Logs</div>
+              <div class="mockup-list" id="mockup-check-list">
+                <!-- Javascript will populate this based on institution/network status -->
+              </div>
+            </div>
+
+            <!-- Mini chart / stats -->
+            <div class="mockup-metrics-grid">
+              <div class="metric-box">
+                <span class="m-lbl">Report Readiness Score</span>
+                <span class="m-val" id="mockup-prog-val">0%</span>
+                <div class="m-bar"><span style="width: 0%" id="mockup-prog-fill"></span></div>
+              </div>
+              <div class="metric-box">
+                <span class="m-lbl">Intake Validation</span>
+                <span class="m-val" id="mockup-batch-val">0 Flags</span>
+                <span class="m-sub text-green" id="mockup-batch-lbl">All Trainees Validated</span>
+              </div>
+            </div>
+          </div>
+          <div class="mockup-footer">
+            <span>● Decision Engine Active</span>
+            <span id="mockup-storage-info">Storage Status: Synchronized</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- END HERO -->
+
+  <!-- Features below hero (white background) -->
+  <main class="landing-main" id="features-section">
+    <div class="features-grid">
+      <!-- Feature 1 -->
+      <div class="feature-card">
+        <div class="feat-icon-box" style="background:#EFF6FF; color:#3B82F6;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feat-svg"><path d="M4 6h16v12H4z"/><path d="M4 12h16"/><path d="M8 12v6"/><path d="M16 12v6"/></svg>
+        </div>
+        <h3>Trainee Intake</h3>
+        <p>Digital registration and tracking of trainees, ensuring complete personal and training data.</p>
+        <button class="btn-link" style="color:#3B82F6">Learn More →</button>
+      </div>
+      <!-- Feature 2 -->
+      <div class="feature-card">
+        <div class="feat-icon-box" style="background:#FAF5FF; color:#A855F7;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feat-svg"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <h3>Decision Support System</h3>
+        <p>Rule-based mechanism that analyzes records to restrict or flag certifications automatically.</p>
+        <button class="btn-link" style="color:#A855F7">Learn More →</button>
+      </div>
+      <!-- Feature 3 -->
+      <div class="feature-card">
+        <div class="feat-icon-box" style="background:#ECFEFF; color:#06B6D4;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feat-svg"><path d="M21.21 15.89A10 10 0 118 2.83"/><path d="M22 12A10 10 0 0012 2v10z"/></svg>
+        </div>
+        <h3>Report Readiness</h3>
+        <p>Automated tracking of document completeness to optimize training operation reports.</p>
+        <button class="btn-link" style="color:#06B6D4">Learn More →</button>
+      </div>
+      <!-- Feature 4 -->
+      <div class="feature-card">
+        <div class="feat-icon-box" style="background:#F0FDF4; color:#22C55E;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feat-svg"><path d="M3 6h18"/><path d="M7 6v12"/><path d="M17 6v12"/><path d="M7 18h10"/></svg>
+        </div>
+        <h3>Schedule Coordination</h3>
+        <p>Secure digital calendar management for scheduling batches, orientations, and assessments.</p>
+        <button class="btn-link" style="color:#22C55E">Learn More →</button>
+      </div>
+      <!-- Feature 5 -->
+      <div class="feature-card">
+        <div class="feat-icon-box" style="background:#FFFBEB; color:#F59E0B;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feat-svg"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Profiles &amp; Records</h3>
+        <p>Organizes and tracks comprehensive trainee and instructor demographic data and documents.</p>
+        <button class="btn-link" style="color:#F59E0B">Learn More →</button>
+      </div>
+      <!-- Feature 6 -->
+      <div class="feature-card">
+        <div class="feat-icon-box" style="background:#FEF2F2; color:#EF4444;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feat-svg"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+        </div>
+        <h3>Offline-First Engine</h3>
+        <p>Saves transactions natively using LocalStorage and seamlessly syncs upon internet restoration.</p>
+        <button class="btn-link" style="color:#EF4444">Learn More →</button>
+      </div>
+    </div>
+
+    <!-- Footer of landing -->
+    <div style="text-align:center;padding:3rem 0 1.5rem;color:#94A3B8;font-size:.8rem">
+      TESDAConnect &copy; 2025 · Balli School of Technology &amp; Mamburao Integrated Farm ·
+      <strong style="color:#0B1F4B">Capstone Project</strong>
+    </div>
+  </main>
+
+</div>
+<!-- END LANDING PAGE -->
+
+
+<!-- ═════════════════════════════════════════════════════════
+     LOGIN SCREEN
+═════════════════════════════════════════════════════════ -->
+<div id="login-screen">
+  <!-- Decorative layers (no JS needed) -->
+  <div class="login-left-grid"></div>
+  <div class="login-decor-circles">
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- Single centered glassmorphism card -->
+  <div class="login-right">
+    <!-- Brand -->
+    <div class="login-brand">
+      <div class="login-brand-logo">
+        <img src="https://logodix.com/logo/1678423.png" alt="TESDA Logo" />
+      </div>
+      <h1>TESDA<span>Connect</span></h1>
+      <p>Streamlining TESDA Training Operations for Balli School of Technology &amp; Mamburao Integrated Farm</p>
+      <div class="login-tagline">Brgy. Tangkalan · Mamburao · Occidental Mindoro</div>
+    </div>
+
+    <!-- Form -->
+    <div class="login-form-wrap">
+      <h2>Welcome Back 👋</h2>
+      <p class="subtitle">Sign in to access your TESDAConnect account.</p>
+
+      <div class="login-demo" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85);backdrop-filter:blur(8px)">
+        <span>🔑</span>&nbsp; Demo: &nbsp;<strong>admin</strong> / <strong>admin123</strong>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="l-user">Username</label>
+          <div class="input-icon-wrap">
+            <span class="icon" style="color:rgba(255,255,255,.5)">👤</span>
+            <input type="text" id="l-user" placeholder="Enter your username" value="admin" autocomplete="username" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="l-pass">Password</label>
+          <div class="input-icon-wrap">
+            <span class="icon" style="color:rgba(255,255,255,.5)">🔒</span>
+            <input type="password" id="l-pass" placeholder="Enter your password" value="admin123" autocomplete="current-password" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="l-role">Sign in as</label>
+          <select id="l-role">
+            <option value="Administrator">Administrator</option>
+            <option value="Registrar">Registrar</option>
+            <option value="Focal Person">Focal Person</option>
+            <option value="Trainer">Trainer</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-login">
+          <span class="btn-text">Sign In →</span>
+          <div class="spinner"></div>
+        </button>
+      </form>
+
+      <div style="margin-top:1.5rem;text-align:center;font-size:.73rem;color:rgba(255,255,255,.4)">
+        TESDAConnect v1.0.0 · Capstone Project 2025<br>
+        <span style="color:rgba(255,255,255,.3)">Bautista · Tipon-tipon · Liwade · Rivas</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END LOGIN -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN APP SHELL
+════════════════════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- ── SIDEBAR ──────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">
+          <img src="https://logodix.com/logo/1678423.png" alt="TESDA" />
+        </div>
+        <div class="sidebar-brand-text">
+          <div class="app-name">TESDA<span>Connect</span></div>
+          <div class="app-school">Balli School of Technology</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main Menu</div>
+      <div class="nav-item active" data-view="dashboard">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg></span>
+        <span>Dashboard</span>
+      </div>
+      <div class="nav-item" data-view="trainee_intake">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14h6"/><path d="M9 10h6"/></svg></span>
+        <span>Trainee Intake</span>
+      </div>
+      <div class="nav-item" data-view="profiles">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></span>
+        <span>Profiles &amp; Records</span>
+      </div>
+
+      <div class="nav-section-label">Operations</div>
+      <div class="nav-item" data-view="announcements">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 17H2a3 3 0 003-3V9a7 7 0 0114 0v5a3 3 0 003 3zm-8.27 4a2 2 0 01-3.46 0"/></svg></span>
+        <span>Announcements</span>
+        <span class="nav-badge" id="nav-announce-badge">5</span>
+      </div>
+      <div class="nav-item" data-view="schedule">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
+        <span>Schedule Coordination</span>
+      </div>
+      <div class="nav-item" data-view="report">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></span>
+        <span>Report Readiness</span>
+      </div>
+
+      <div class="nav-section-label">System</div>
+      <div class="nav-item" data-view="settings">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg></span>
+        <span>Settings</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sb-avatar">AD</div>
+        <div class="sidebar-user-info">
+          <div class="u-name" id="sb-name">Administrator</div>
+          <div class="u-role" id="sb-role">Administrator</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── HEADER ───────────────────────────────────────── -->
+  <header class="header">
+    <button class="header-menu-btn" id="menu-btn" aria-label="Toggle menu">☰</button>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb">
+      <span class="breadcrumb-item active">Home</span>
+    </nav>
+
+    <div class="header-spacer"></div>
+
+    <!-- Offline badge (hidden when online) -->
+    <span class="badge badge-incomplete" id="h-offline-badge" style="display:none;font-size:.7rem">📵 Offline</span>
+
+    <!-- Online/Offline toggle -->
+    <div class="offline-toggle-wrap">
+      <button class="offline-pill online" id="online-pill" title="Click to toggle Offline/Online mode (demo)">
+        <span class="offline-dot"></span>
+        <span class="pill-text">Online</span>
+      </button>
+    </div>
+
+    <!-- Notification Bell -->
+    <div style="position:relative">
+      <button class="notif-btn" id="notif-btn" aria-label="Notifications">
+        🔔
+        <span class="notif-badge" id="notif-count">3</span>
+      </button>
+      <!-- Notification Dropdown -->
+      <div class="notif-dropdown" id="notif-dropdown">
+        <div class="notif-head">
+          <h4>🔔 Notifications</h4>
+          <span class="btn-mark-all" id="mark-all-read">Mark all as read</span>
+        </div>
+        <div id="notif-list"><!-- rendered by JS --></div>
+      </div>
+    </div>
+
+    <!-- User pill -->
+    <div class="header-user">
+      <div class="header-avatar" id="h-avatar">AD</div>
+      <div class="header-user-info">
+        <div class="h-name" id="h-name">Administrator</div>
+        <div class="h-role" id="h-role">Administrator</div>
+      </div>
+    </div>
+    <button class="btn-logout" id="logout-btn">Sign Out</button>
+  </header>
+
+  <!-- ── MAIN WRAP ─────────────────────────────────────── -->
+  <div class="main-wrap">
+
+    <!-- Offline / Online Banner -->
+    <div class="offline-banner online" id="main-offline-banner">
+      🟢 Online — All features available
+    </div>
+
+    <!-- ─────────────── MAIN CONTENT AREA ──────────────── -->
+    <main class="main-content">
+
+      <!-- ══════════════════════════════════════════════
+           PAGE: DASHBOARD
+      ══════════════════════════════════════════════ -->
+      <section class="page-view active" id="page-dashboard">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>Dashboard</h1>
+            <p>Welcome back! Here's an overview of your TESDA training operations.</p>
+          </div>
+          <div class="page-header-actions">
+            <button class="btn btn-secondary" onclick="DB.resetAll();location.reload()">🔄 Reset Data</button>
+            <button class="btn btn-primary" onclick="navTo('report')">📊 View Report</button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card" style="--accent:#0B1F4B">
+            <div class="feat-icon-box" style="background:#EFF6FF; color:#3B82F6;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feat-svg"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div class="kpi-val" id="kpi-total">148</div>
+            <div class="kpi-label">Total Trainees Enrolled</div>
+            <div class="kpi-trend up">↑ 8.3% this month</div>
+          </div>
+          <div class="kpi-card" style="--accent:#F97316">
+            <div class="feat-icon-box" style="background:#FFFBEB; color:#F59E0B;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feat-svg"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+            </div>
+            <div class="kpi-val" id="kpi-pending">12</div>
+            <div class="kpi-label">Pending Intake Forms</div>
+            <div class="kpi-trend down">↓ 4 from last week</div>
+          </div>
+          <div class="kpi-card" style="--accent:#EF4444">
+            <div class="feat-icon-box" style="background:#FEF2F2; color:#EF4444;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feat-svg"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            </div>
+            <div class="kpi-val" id="kpi-incomplete">23</div>
+            <div class="kpi-label">Incomplete Records</div>
+            <div class="kpi-trend down">↓ 2 resolved today</div>
+          </div>
+          <div class="kpi-card" style="--accent:#2DD4BF">
+            <div class="feat-icon-box" style="background:#F0FDF4; color:#22C55E;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feat-svg"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+            </div>
+            <div class="kpi-val" id="kpi-batches">3</div>
+            <div class="kpi-label">Upcoming Batches</div>
+            <div class="kpi-trend up">↑ Batch 5, 6 &amp; new</div>
+          </div>
+          <div class="kpi-card" style="--accent:#F5A623">
+            <div class="feat-icon-box" style="background:#ECFEFF; color:#06B6D4;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feat-svg"><path d="M21.21 15.89A10 10 0 118 2.83"/><path d="M22 12A10 10 0 0012 2v10z"/></svg>
+            </div>
+            <div class="kpi-val" id="kpi-report">78%</div>
+            <div class="kpi-label">Report Readiness Score</div>
+            <div class="kpi-trend up">↑ 5% from last batch</div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-title">📈 Trainee Enrollment per Batch</div>
+            <div class="chart-wrap" style="height:240px">
+              <canvas id="enroll-chart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">🗂️ Record Completeness</div>
+            <div class="chart-wrap" style="height:240px">
+              <canvas id="donut-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom: Activity + Quick Links -->
+        <div class="dashboard-bottom">
+          <div class="card">
+            <div class="card-body">
+              <div class="section-head">
+                <div class="section-title">🕐 Recent Activity</div>
+                <button class="btn btn-secondary btn-sm" onclick="navTo('trainee_intake')">View All</button>
+              </div>
+              <div class="activity-list" id="activity-feed"><!-- JS --></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <div class="section-head mb-2">
+                <div class="section-title">⚡ Quick Actions</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:.85rem">
+                <button class="btn btn-primary" style="justify-content:center;padding:.85rem" onclick="navTo('trainee_intake');setTimeout(()=>openAddTrainee(),200)">
+                  <span>➕</span><span>Add Trainee</span>
+                </button>
+                <button class="btn btn-secondary" style="justify-content:center;padding:.85rem" onclick="navTo('announcements');setTimeout(()=>openAnnounceForm(),200)">
+                  <span>📢</span><span>Post Announcement</span>
+                </button>
+                <button class="btn btn-secondary" style="justify-content:center;padding:.85rem" onclick="navTo('schedule');setTimeout(()=>openModal('schedule-modal'),200)">
+                  <span>📅</span><span>Add Schedule</span>
+                </button>
+                <button class="btn btn-gold" style="justify-content:center;padding:.85rem" onclick="navTo('report')">
+                  <span>📊</span><span>View Report</span>
+                </button>
+              </div>
+
+              <div class="divider"></div>
+              <div class="section-title mb-1">📦 Batch Status Overview</div>
+              <div style="display:flex;flex-direction:column;gap:.5rem">
+                <div style="display:flex;align-items:center;gap:.75rem">
+                  <span style="font-size:.78rem;width:55px;color:var(--text-muted)">Batch 1</span>
+                  <div class="progress-bar" style="flex:1"><div class="progress-fill fill-green" style="width:96%"></div></div>
+                  <span style="font-size:.75rem;font-weight:700;color:var(--green);width:35px">96%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:.75rem">
+                  <span style="font-size:.78rem;width:55px;color:var(--text-muted)">Batch 2</span>
+                  <div class="progress-bar" style="flex:1"><div class="progress-fill fill-green" style="width:84%"></div></div>
+                  <span style="font-size:.75rem;font-weight:700;color:var(--green);width:35px">84%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:.75rem">
+                  <span style="font-size:.78rem;width:55px;color:var(--text-muted)">Batch 3</span>
+                  <div class="progress-bar" style="flex:1"><div class="progress-fill fill-amber" style="width:72%"></div></div>
+                  <span style="font-size:.75rem;font-weight:700;color:var(--gold);width:35px">72%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:.75rem">
+                  <span style="font-size:.78rem;width:55px;color:var(--text-muted)">Batch 4</span>
+                  <div class="progress-bar" style="flex:1"><div class="progress-fill fill-red" style="width:60%"></div></div>
+                  <span style="font-size:.75rem;font-weight:700;color:var(--red);width:35px">60%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:.75rem">
+                  <span style="font-size:.78rem;width:55px;color:var(--text-muted)">Batch 5</span>
+                  <div class="progress-bar" style="flex:1"><div class="progress-fill fill-green" style="width:80%"></div></div>
+                  <span style="font-size:.75rem;font-weight:700;color:var(--green);width:35px">80%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:.75rem">
+                  <span style="font-size:.78rem;width:55px;color:var(--text-muted)">Batch 6</span>
+                  <div class="progress-bar" style="flex:1"><div class="progress-fill fill-amber" style="width:70%"></div></div>
+                  <span style="font-size:.75rem;font-weight:700;color:var(--gold);width:35px">70%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- END DASHBOARD -->
+
+
+      <!-- ══════════════════════════════════════════════
+           PAGE: TRAINEE INTAKE
+      ══════════════════════════════════════════════ -->
+      <section class="page-view" id="page-trainee_intake">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>📋 Trainee Intake</h1>
+            <p>Manage and process new trainee registrations</p>
+          </div>
+          <div class="page-header-actions">
+            <div class="inline-offline-banner" id="intake-offline-banner" style="margin-bottom:0">📵 Offline — Submit disabled</div>
+            <button class="btn btn-secondary">📤 Import CSV</button>
+            <button class="btn btn-primary" id="add-trainee-btn">➕ Add New Trainee</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <!-- Toolbar -->
+          <div class="table-toolbar">
+            <div class="search-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="trainee-search" placeholder="Search by name, ID, or contact…" />
+            </div>
+            <select class="filter-select" id="trainee-batch-filter">
+              <option value="">All Batches</option>
+              <option>Batch 1</option><option>Batch 2</option><option>Batch 3</option>
+              <option>Batch 4</option><option>Batch 5</option><option>Batch 6</option>
+            </select>
+            <select class="filter-select" id="trainee-status-filter">
+              <option value="">All Statuses</option>
+              <option>Draft</option><option>Submitted</option>
+              <option>Verified</option><option>Incomplete</option>
+            </select>
+            <span class="table-count" id="trainee-count">—</span>
+          </div>
+
+          <!-- Table -->
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:36px"><input type="checkbox" style="accent-color:var(--navy)"></th>
+                  <th>Trainee ID</th>
+                  <th>Full Name</th>
+                  <th>Batch</th>
+                  <th>Course</th>
+                  <th>Contact No.</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="trainee-tbody"><!-- JS --></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="trainee-pagination"></div>
+        </div>
+      </section>
+      <!-- END TRAINEE INTAKE -->
+
+
+      <!-- ══════════════════════════════════════════════
+           PAGE: PROFILES & RECORDS
+      ══════════════════════════════════════════════ -->
+      <section class="page-view" id="page-profiles">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>👤 Profiles &amp; Records</h1>
+            <p>Manage trainee and instructor profiles</p>
+          </div>
+        </div>
+
+        <!-- Profile detail (hidden by default) -->
+        <div id="profile-detail-wrap" style="display:none;margin-bottom:1.5rem"></div>
+
+        <!-- Tabs -->
+        <div class="tab-row" id="profiles-tab-btns">
+          <button class="tab-btn active" data-tab="trainees" onclick="switchProfileTab('trainees')">👤 Trainees</button>
+          <button class="tab-btn" data-tab="instructors" onclick="switchProfileTab('instructors')">🏫 Instructors</button>
+        </div>
+
+        <!-- Trainees Grid -->
+        <div class="profile-grid" id="trainees-grid"><!-- JS --></div>
+
+        <!-- Instructors Grid -->
+        <div class="profile-grid" id="instructors-grid" style="display:none"><!-- JS --></div>
+      </section>
+      <!-- END PROFILES -->
+
+
+      <!-- ══════════════════════════════════════════════
+           PAGE: ANNOUNCEMENTS
+      ══════════════════════════════════════════════ -->
+      <section class="page-view" id="page-announcements">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>📢 Announcements</h1>
+            <p>Post and manage training announcements for trainees and staff</p>
+          </div>
+          <div class="page-header-actions">
+            <button class="btn btn-primary" id="post-announce-btn" onclick="openAnnounceForm()">➕ Post New Announcement</button>
+          </div>
+        </div>
+
+        <!-- Inline offline banner -->
+        <div class="inline-offline-banner" id="announce-offline-banner">
+          📵 You are offline. Showing previously loaded announcements from cache.
+        </div>
+
+        <!-- Compose Form (collapsible) -->
+        <div class="announce-form-panel" id="announce-form-panel">
+          <form id="announce-form" onsubmit="return false">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
+              <h3 style="font-family:var(--font-head);font-weight:700">✍️ Compose Announcement</h3>
+              <button type="button" class="btn-close" onclick="closeAnnounceForm()">✕</button>
+            </div>
+            <div class="form-grid">
+              <div class="field-group full">
+                <label>Title <span class="req">*</span></label>
+                <input class="field-input" id="a-title" placeholder="Announcement title…" />
+              </div>
+              <div class="field-group">
+                <label>Category</label>
+                <select class="field-input" id="a-category">
+                  <option>Schedule</option>
+                  <option>Deadline</option>
+                  <option>General</option>
+                  <option>Important Notice</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Priority</label>
+                <select class="field-input" id="a-priority">
+                  <option value="Normal">Normal</option>
+                  <option value="Urgent">🔴 Urgent</option>
+                </select>
+              </div>
+              <div class="field-group full">
+                <label>Message <span class="req">*</span></label>
+                <textarea class="field-input" id="a-msg" rows="4" placeholder="Type your announcement here…" style="resize:vertical"></textarea>
+              </div>
+              <div class="field-group full">
+                <label>Target Audience</label>
+                <div class="checkbox-group" id="a-audience">
+                  <label class="check-pill"><input type="checkbox" value="All Trainees" />All Trainees</label>
+                  <label class="check-pill"><input type="checkbox" value="Batch 1" />Batch 1</label>
+                  <label class="check-pill"><input type="checkbox" value="Batch 2" />Batch 2</label>
+                  <label class="check-pill"><input type="checkbox" value="Batch 3" />Batch 3</label>
+                  <label class="check-pill"><input type="checkbox" value="Batch 4" />Batch 4</label>
+                  <label class="check-pill"><input type="checkbox" value="Batch 5" />Batch 5</label>
+                  <label class="check-pill"><input type="checkbox" value="Batch 6" />Batch 6</label>
+                  <label class="check-pill"><input type="checkbox" value="All Staff" />All Staff</label>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:1.25rem;display:flex;justify-content:flex-end;gap:.75rem">
+              <button type="button" class="btn btn-secondary" onclick="closeAnnounceForm()">Cancel</button>
+              <button type="button" class="btn btn-primary submit-btn" onclick="postAnnouncement()">📢 Post Announcement</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="tab-row" id="announce-filter-tabs">
+          <button class="tab-btn active" data-cat="All" onclick="filterAnnounce('All')">All</button>
+          <button class="tab-btn" data-cat="Schedule" onclick="filterAnnounce('Schedule')">📅 Schedules</button>
+          <button class="tab-btn" data-cat="Deadline" onclick="filterAnnounce('Deadline')">⏰ Deadlines</button>
+          <button class="tab-btn" data-cat="Important Notice" onclick="filterAnnounce('Important Notice')">🚨 Important</button>
+        </div>
+
+        <!-- Announcements List -->
+        <div id="announce-list"><!-- JS --></div>
+      </section>
+      <!-- END ANNOUNCEMENTS -->
+
+
+      <!-- ══════════════════════════════════════════════
+           PAGE: SCHEDULE COORDINATION
+      ══════════════════════════════════════════════ -->
+      <section class="page-view" id="page-schedule">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>📅 Schedule Coordination</h1>
+            <p>Manage batch training schedules, assessments, and events</p>
+          </div>
+          <div class="page-header-actions">
+            <div class="view-toggle">
+              <div class="view-btn active" data-view="list" onclick="switchSchView('list')">☰ List</div>
+              <div class="view-btn" data-view="week" onclick="switchSchView('week')">📆 Week</div>
+              <div class="view-btn" data-view="month" onclick="switchSchView('month')">📅 Month</div>
+            </div>
+            <button class="btn btn-primary" onclick="State.editSchedule=null;document.getElementById('schedule-modal-title').textContent='Add New Schedule';document.getElementById('schedule-form').reset();openModal('schedule-modal')">
+              ➕ Add Schedule
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline offline banner -->
+        <div class="inline-offline-banner" id="schedule-offline-banner">
+          📵 Offline — Showing cached schedule data.
+        </div>
+
+        <!-- Calendar Section -->
+        <div id="cal-section" style="display:none">
+          <div class="card" style="margin-bottom:1.25rem">
+            <div class="card-body">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
+                <button class="btn btn-secondary btn-sm" onclick="calPrev()">‹ Prev</button>
+                <h3 style="font-family:var(--font-head);font-weight:700" id="cal-month-label">February 2025</h3>
+                <button class="btn btn-secondary btn-sm" onclick="calNext()">Next ›</button>
+              </div>
+              <div class="cal-grid" id="cal-grid"><!-- JS --></div>
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div class="card">
+            <div class="card-body" style="padding:1rem 1.5rem">
+              <div style="display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.8rem;font-weight:600">
+                <span><span style="display:inline-block;width:12px;height:12px;background:var(--blue-bg);border-radius:3px;margin-right:.35rem"></span>Training</span>
+                <span><span style="display:inline-block;width:12px;height:12px;background:var(--green-bg);border-radius:3px;margin-right:.35rem"></span>Assessment</span>
+                <span><span style="display:inline-block;width:12px;height:12px;background:var(--orange-bg);border-radius:3px;margin-right:.35rem"></span>Orientation / Event</span>
+                <span><span style="display:inline-block;width:12px;height:12px;background:var(--red-bg);border-radius:3px;margin-right:.35rem"></span>Deadline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- List Section -->
+        <div id="list-section">
+          <div class="table-wrap">
+            <div style="overflow-x:auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Batch</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Venue</th>
+                    <th>Trainer</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="schedule-tbody"><!-- JS --></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- END SCHEDULE -->
+
+
+      <!-- ══════════════════════════════════════════════
+           PAGE: REPORT READINESS
+      ══════════════════════════════════════════════ -->
+      <section class="page-view" id="page-report">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>📊 Report Readiness</h1>
+            <p>Document completeness tracking and report preparation support</p>
+          </div>
+          <div class="page-header-actions">
+            <button class="btn btn-secondary" onclick="exportCSV()">⬇️ Export CSV</button>
+            <button class="btn btn-secondary" onclick="exportPDF()">🖨️ Print / PDF</button>
+            <button class="btn btn-gold" onclick="toast('Generated','Report summary generated successfully.','success')">📊 Generate Report</button>
+          </div>
+        </div>
+
+        <!-- KPI Ring Cards -->
+        <div class="report-kpis">
+          <!-- Overall ring -->
+          <div class="ring-card" style="grid-column:span 1">
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 100 100">
+                <circle class="ring-track" cx="50" cy="50" r="45"/>
+                <circle class="ring-progress" id="ring-dash" cx="50" cy="50" r="45"
+                  stroke-dasharray="283" stroke-dashoffset="65"/>
+              </svg>
+              <div class="ring-label">
+                <span class="ring-pct">77%</span>
+                <span class="ring-sub">Complete</span>
+              </div>
+            </div>
+            <h4>Overall Document Completeness</h4>
+          </div>
+          <div class="kpi-card" style="--accent:var(--green)">
+            <span class="kpi-icon">✅</span>
+            <div class="kpi-val">114</div>
+            <div class="kpi-label">Trainees with Complete Records</div>
+            <div class="kpi-trend up">↑ 6 since last week</div>
+          </div>
+          <div class="kpi-card" style="--accent:var(--red)">
+            <span class="kpi-icon">⚠️</span>
+            <div class="kpi-val">34</div>
+            <div class="kpi-label">Incomplete Records</div>
+            <div class="kpi-trend down">↓ needs attention</div>
+          </div>
+          <div class="kpi-card" style="--accent:var(--teal)">
+            <span class="kpi-icon">⏱️</span>
+            <div class="kpi-val">~1.8h</div>
+            <div class="kpi-label">Est. Report Prep Time</div>
+            <div class="kpi-trend up">✅ Within 2-hour target</div>
+          </div>
+        </div>
+
+        <!-- Batch Breakdown Table -->
+        <div class="card mb-2">
+          <div class="card-body">
+            <div class="section-head mb-1">
+              <div class="section-title">📦 Batch-by-Batch Breakdown</div>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="batch-table">
+                <thead>
+                  <tr>
+                    <th>Batch</th>
+                    <th>Total Trainees</th>
+                    <th>Complete</th>
+                    <th>Incomplete</th>
+                    <th>Completeness</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="batch-tbody"><!-- JS --></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Missing Docs Accordion -->
+        <div class="card mb-2">
+          <div class="card-body">
+            <div class="section-head mb-1">
+              <div class="section-title">📄 Missing Documents Report</div>
+              <span style="font-size:.78rem;color:var(--text-muted)">Click a batch to expand</span>
+            </div>
+            <div id="missing-docs-acc"><!-- JS --></div>
+          </div>
+        </div>
+
+        <!-- Report Preview -->
+        <div class="card">
+          <div class="card-body">
+            <div class="section-head mb-1">
+              <div class="section-title">📋 Report-Ready Summary Preview</div>
+              <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ Print Preview</button>
+            </div>
+            <div style="border:1px dashed var(--border);border-radius:var(--radius-sm);padding:1.5rem;background:var(--bg)">
+              <div style="text-align:center;margin-bottom:1.25rem">
+                <div style="font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted)">Republic of the Philippines</div>
+                <div style="font-family:var(--font-head);font-size:1.1rem;font-weight:800;color:var(--navy);margin:.35rem 0">TECHNICAL EDUCATION AND SKILLS DEVELOPMENT AUTHORITY</div>
+                <div style="font-size:.9rem;font-weight:600">Balli School of Technology &amp; Mamburao Integrated Farm</div>
+                <div style="font-size:.8rem;color:var(--text-muted)">Brgy. Tangkalan, Mamburao, Occidental Mindoro</div>
+                <div class="divider"></div>
+                <div style="font-size:1rem;font-weight:700;margin:.5rem 0">TRAINING COMPLETION REPORT — SUMMARY</div>
+                <div style="font-size:.82rem;color:var(--text-muted)">Date Generated: <span id="report-date"></span></div>
+              </div>
+              <table style="width:100%;font-size:.83rem">
+                <tr style="background:var(--navy);color:white">
+                  <th style="padding:.5rem .75rem;text-align:left">Batch</th>
+                  <th style="padding:.5rem .75rem;text-align:center">Total</th>
+                  <th style="padding:.5rem .75rem;text-align:center">Complete</th>
+                  <th style="padding:.5rem .75rem;text-align:center">Incomplete</th>
+                  <th style="padding:.5rem .75rem;text-align:center">Rate</th>
+                </tr>
+                <tr style="background:rgba(34,197,94,.06)"><td style="padding:.4rem .75rem">Batch 1</td><td style="text-align:center">25</td><td style="text-align:center;color:var(--green);font-weight:700">24</td><td style="text-align:center;color:var(--red)">1</td><td style="text-align:center;font-weight:700">96%</td></tr>
+                <tr><td style="padding:.4rem .75rem">Batch 2</td><td style="text-align:center">25</td><td style="text-align:center;color:var(--green);font-weight:700">21</td><td style="text-align:center;color:var(--red)">4</td><td style="text-align:center;font-weight:700">84%</td></tr>
+                <tr style="background:rgba(249,115,22,.04)"><td style="padding:.4rem .75rem">Batch 3</td><td style="text-align:center">25</td><td style="text-align:center;color:var(--green);font-weight:700">18</td><td style="text-align:center;color:var(--red)">7</td><td style="text-align:center;font-weight:700">72%</td></tr>
+                <tr style="background:rgba(239,68,68,.04)"><td style="padding:.4rem .75rem">Batch 4</td><td style="text-align:center">25</td><td style="text-align:center;color:var(--green);font-weight:700">15</td><td style="text-align:center;color:var(--red)">10</td><td style="text-align:center;font-weight:700">60%</td></tr>
+                <tr style="background:rgba(34,197,94,.06)"><td style="padding:.4rem .75rem">Batch 5</td><td style="text-align:center">25</td><td style="text-align:center;color:var(--green);font-weight:700">20</td><td style="text-align:center;color:var(--red)">5</td><td style="text-align:center;font-weight:700">80%</td></tr>
+                <tr style="background:rgba(249,115,22,.04)"><td style="padding:.4rem .75rem">Batch 6</td><td style="text-align:center">23</td><td style="text-align:center;color:var(--green);font-weight:700">16</td><td style="text-align:center;color:var(--red)">7</td><td style="text-align:center;font-weight:700">70%</td></tr>
+                <tr style="background:var(--navy);color:white;font-weight:700"><td style="padding:.5rem .75rem">TOTAL</td><td style="text-align:center">148</td><td style="text-align:center">114</td><td style="text-align:center">34</td><td style="text-align:center">77%</td></tr>
+              </table>
+              <div style="margin-top:1rem;font-size:.78rem;color:var(--text-muted)">
+                <strong>Notes:</strong> Trainees with incomplete records must submit missing documents within 5 working days. Report prepared by the TESDAConnect system.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- END REPORT -->
+
+
+      <!-- ══════════════════════════════════════════════
+           PAGE: SETTINGS
+      ══════════════════════════════════════════════ -->
+      <section class="page-view" id="page-settings">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>⚙️ Settings</h1>
+            <p>Manage your account and application preferences</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <!-- Account Settings -->
+          <div class="settings-card">
+            <h3>👤 Account Settings</h3>
+            <p class="desc">Update your profile and change your password.</p>
+            <div class="field-group mb-2">
+              <label>Display Name</label>
+              <input class="field-input" value="Administrator" />
+            </div>
+            <div class="field-group mb-2">
+              <label>Email Address</label>
+              <input class="field-input" type="email" placeholder="admin@bsti.edu.ph" />
+            </div>
+            <div class="field-group mb-2">
+              <label>Current Password</label>
+              <input class="field-input" type="password" placeholder="••••••••" />
+            </div>
+            <div class="field-group mb-2">
+              <label>New Password</label>
+              <input class="field-input" type="password" placeholder="••••••••" />
+            </div>
+            <button class="btn btn-primary" onclick="toast('Saved','Account settings updated.','success')">💾 Save Changes</button>
+          </div>
+
+          <!-- System Settings -->
+          <div class="settings-card">
+            <h3>🖥️ System Settings</h3>
+            <p class="desc">Customize your application experience.</p>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">🌙 Dark Mode</div>
+                <div class="setting-meta">Switch between light and dark themes</div>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="dark-toggle" onchange="toggleDarkMode()" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">🔔 Push Notifications</div>
+                <div class="setting-meta">Receive in-app notifications</div>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="notif-toggle" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">📵 Offline Mode (Demo)</div>
+                <div class="setting-meta">Simulate offline/online toggle</div>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" onchange="toggleOnline()" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">💾 Auto-Save Drafts</div>
+                <div class="setting-meta">Automatically save form drafts</div>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- About -->
+          <div class="settings-card" style="grid-column:1/-1">
+            <h3>ℹ️ About TESDAConnect</h3>
+            <p class="desc">Application information and credits.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem">
+              <div>
+                <div class="info-field mb-2"><div class="f-label">Application Name</div><div class="f-val fw-bold">TESDAConnect v1.0.0</div></div>
+                <div class="info-field mb-2"><div class="f-label">Institution</div><div class="f-val">Balli School of Technology &amp; Mamburao Integrated Farm</div></div>
+                <div class="info-field mb-2"><div class="f-label">Location</div><div class="f-val">Brgy. Tangkalan, Mamburao, Occidental Mindoro</div></div>
+                <div class="info-field"><div class="f-label">Academic Year</div><div class="f-val">2024–2025</div></div>
+              </div>
+              <div>
+                <div class="info-field mb-2">
+                  <div class="f-label">Developers</div>
+                  <div class="f-val">
+                    <div style="display:flex;flex-direction:column;gap:.4rem;margin-top:.25rem">
+                      <span style="display:flex;align-items:center;gap:.5rem"><span style="width:28px;height:28px;border-radius:50%;background:var(--navy);color:white;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700">BA</span> Bautista</span>
+                      <span style="display:flex;align-items:center;gap:.5rem"><span style="width:28px;height:28px;border-radius:50%;background:var(--purple);color:white;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700">TT</span> Tipon-tipon</span>
+                      <span style="display:flex;align-items:center;gap:.5rem"><span style="width:28px;height:28px;border-radius:50%;background:var(--teal);color:white;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700">LI</span> Liwade</span>
+                      <span style="display:flex;align-items:center;gap:.5rem"><span style="width:28px;height:28px;border-radius:50%;background:var(--gold);color:white;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700">RI</span> Rivas</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="info-field">
+                  <div class="f-label">Adviser</div>
+                  <div class="f-val" style="color:var(--navy);font-weight:700">Hanz C. Bausa</div>
+                </div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+              <button class="btn btn-secondary btn-sm" onclick="DB.resetAll();toast('Reset','All data reset to defaults.','info')">🔄 Reset Demo Data</button>
+              <button class="btn btn-secondary btn-sm" onclick="exportCSV()">⬇️ Export All Data (CSV)</button>
+              <span style="font-size:.78rem;color:var(--text-faint);margin-left:auto;display:flex;align-items:center">Capstone Project · June 2025</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- END SETTINGS -->
+
+    </main>
+    <!-- END MAIN CONTENT -->
+
+    <!-- Footer -->
+    <footer class="footer">
+      Balli School of Technology &amp; Mamburao Integrated Farm · Brgy. Tangkalan, Mamburao, Occidental Mindoro
+      &nbsp;|&nbsp; <strong>Powered by TESDAConnect</strong> &nbsp;|&nbsp; AY 2024–2025
+    </footer>
+  </div>
+  <!-- END MAIN WRAP -->
+
+</div>
+<!-- END APP -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     OVERLAY
+════════════════════════════════════════════════════════ -->
+<div class="overlay" id="overlay"></div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SIDE PANEL: ADD / EDIT TRAINEE
+════════════════════════════════════════════════════════ -->
+<div class="side-panel" id="trainee-panel">
+  <div class="side-panel-head">
+    <span style="font-size:1.3rem">📋</span>
+    <h3 id="trainee-panel-title">Add New Trainee</h3>
+    <button class="btn-close" onclick="closePanel('trainee-panel')" style="color:rgba(255,255,255,.7)">✕</button>
+  </div>
+  <div class="side-panel-body">
+    <!-- Duplicate warning -->
+    <div class="dup-warning" id="dup-warning">
+      ⚠️ <div><strong>Possible Duplicate Detected</strong><br>A trainee with a similar name and contact number already exists. You may still proceed, but please verify.</div>
+    </div>
+
+    <form id="trainee-form" onsubmit="return false" data-edit-id="">
+
+      <!-- SECTION 1: Personal Information -->
+      <div class="form-section">
+        <div class="form-section-title">👤 Section 1 — Personal Information</div>
+        <div class="form-grid">
+          <div class="field-group">
+            <label>First Name <span class="req">*</span></label>
+            <input class="field-input" id="f-first" placeholder="Juan" />
+            <span class="field-error" id="f-first-err"></span>
+          </div>
+          <div class="field-group">
+            <label>Middle Name</label>
+            <input class="field-input" id="f-middle" placeholder="A." />
+          </div>
+          <div class="field-group">
+            <label>Last Name <span class="req">*</span></label>
+            <input class="field-input" id="f-last" placeholder="Dela Cruz" />
+            <span class="field-error" id="f-last-err"></span>
+          </div>
+          <div class="field-group">
+            <label>Date of Birth <span class="req">*</span></label>
+            <input class="field-input" id="f-dob" type="date" />
+            <span class="field-error" id="f-dob-err"></span>
+          </div>
+          <div class="field-group full">
+            <label>Gender <span class="req">*</span></label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="f-gender" value="Male" checked /> Male</label>
+              <label class="radio-label"><input type="radio" name="f-gender" value="Female" /> Female</label>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Civil Status</label>
+            <select class="field-input" id="f-civil">
+              <option>Single</option><option>Married</option>
+              <option>Widowed</option><option>Separated</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Contact Number <span class="req">*</span></label>
+            <input class="field-input" id="f-contact" placeholder="09XXXXXXXXX" maxlength="11" />
+            <span class="field-error" id="f-contact-err"></span>
+          </div>
+          <div class="field-group full">
+            <label>Email Address</label>
+            <input class="field-input" id="f-email" type="email" placeholder="email@example.com" />
+          </div>
+          <div class="field-group full">
+            <label>Complete Address <span class="req">*</span></label>
+            <input class="field-input" id="f-address" placeholder="Purok, Street, Barangay…" />
+            <span class="field-error" id="f-address-err"></span>
+          </div>
+          <div class="field-group">
+            <label>Barangay <span class="req">*</span></label>
+            <input class="field-input" id="f-brgy" placeholder="Tangkalan" />
+            <span class="field-error" id="f-brgy-err"></span>
+          </div>
+          <div class="field-group">
+            <label>Municipality <span class="req">*</span></label>
+            <input class="field-input" id="f-mun" value="Mamburao" />
+            <span class="field-error" id="f-mun-err"></span>
+          </div>
+          <div class="field-group full">
+            <label>Province <span class="req">*</span></label>
+            <input class="field-input" id="f-prov" value="Occidental Mindoro" />
+            <span class="field-error" id="f-prov-err"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: Training Details -->
+      <div class="form-section">
+        <div class="form-section-title">🎓 Section 2 — Training Details</div>
+        <div class="form-grid">
+          <div class="field-group full">
+            <label>TESDA Registration No.</label>
+            <input class="field-input" id="f-tesda" placeholder="TESDA-2024-XXXX" />
+          </div>
+          <div class="field-group">
+            <label>Batch Assignment <span class="req">*</span></label>
+            <select class="field-input" id="f-batch">
+              <option value="">— Select Batch —</option>
+              <option>Batch 1</option><option>Batch 2</option><option>Batch 3</option>
+              <option>Batch 4</option><option>Batch 5</option><option>Batch 6</option>
+            </select>
+            <span class="field-error" id="f-batch-err"></span>
+          </div>
+          <div class="field-group">
+            <label>Course / Qualification <span class="req">*</span></label>
+            <select class="field-input" id="f-course">
+              <option value="">— Select Course —</option>
+              <option>Electrical Installation and Maintenance NC II</option>
+              <option>Cookery NC II</option>
+              <option>Welding NC II</option>
+              <option>Housekeeping NC II</option>
+              <option>Plumbing NC II</option>
+              <option>Shielded Metal Arc Welding NC I</option>
+              <option>Bread and Pastry Production NC II</option>
+              <option>Computer Systems Servicing NC II</option>
+            </select>
+            <span class="field-error" id="f-course-err"></span>
+          </div>
+          <div class="field-group">
+            <label>Training Start Date</label>
+            <input class="field-input" id="f-start" type="date" />
+          </div>
+          <div class="field-group">
+            <label>Training End Date</label>
+            <input class="field-input" id="f-end" type="date" />
+          </div>
+          <div class="field-group full">
+            <label>Trainer Assigned</label>
+            <select class="field-input" id="f-trainer">
+              <option>Instructor Reyes</option>
+              <option>Instructor Santos</option>
+              <option>Instructor Marcos</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: Documents Checklist -->
+      <div class="form-section">
+        <div class="form-section-title">📄 Section 3 — Documents Checklist</div>
+        <div class="doc-checklist" id="doc-list"><!-- JS --></div>
+      </div>
+
+    </form>
+  </div>
+  <div class="side-panel-foot">
+    <button class="btn btn-secondary" onclick="closePanel('trainee-panel')">Cancel</button>
+    <button class="btn btn-secondary" onclick="saveTrainee('Draft')">💾 Save as Draft</button>
+    <button class="btn btn-primary submit-btn" onclick="saveTrainee('Submitted')">📤 Submit for Review</button>
+  </div>
+</div>
+<!-- END TRAINEE PANEL -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     MODAL: ADD / EDIT SCHEDULE
+════════════════════════════════════════════════════════ -->
+<div class="modal" id="schedule-modal">
+  <div class="modal-head">
+    <h3 id="schedule-modal-title">📅 Add New Schedule</h3>
+    <button class="btn-close" onclick="closeModal('schedule-modal')">✕</button>
+  </div>
+  <div class="modal-body">
+    <form id="schedule-form" onsubmit="return false">
+      <div class="form-grid">
+        <div class="field-group full">
+          <label>Event Title <span class="req">*</span></label>
+          <input class="field-input" id="sch-title" placeholder="e.g. Batch 3 Final Assessment" />
+        </div>
+        <div class="field-group">
+          <label>Batch <span class="req">*</span></label>
+          <select class="field-input" id="sch-batch">
+            <option value="">— Select Batch —</option>
+            <option>Batch 1</option><option>Batch 2</option><option>Batch 3</option>
+            <option>Batch 4</option><option>Batch 5</option><option>Batch 6</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Event Type</label>
+          <select class="field-input" id="sch-type">
+            <option>Training</option><option>Assessment</option>
+            <option>Orientation</option><option>Intake</option><option>Event</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Date <span class="req">*</span></label>
+          <input class="field-input" id="sch-date" type="date" />
+        </div>
+        <div class="field-group">
+          <label>Time <span class="req">*</span></label>
+          <input class="field-input" id="sch-time" type="time" />
+        </div>
+        <div class="field-group">
+          <label>Duration</label>
+          <input class="field-input" id="sch-duration" placeholder="e.g. 3 hours / 2 days" />
+        </div>
+        <div class="field-group">
+          <label>Venue</label>
+          <input class="field-input" id="sch-venue" placeholder="Training Hall A" />
+        </div>
+        <div class="field-group">
+          <label>Assigned Trainer</label>
+          <input class="field-input" id="sch-trainer" placeholder="Instructor Reyes" />
+        </div>
+        <div class="field-group full">
+          <label>Description / Notes</label>
+          <textarea class="field-input" id="sch-notes" rows="3" placeholder="Additional details…" style="resize:vertical"></textarea>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-foot">
+    <button class="btn btn-secondary" onclick="closeModal('schedule-modal')">Cancel</button>
+    <button class="btn btn-primary submit-btn" onclick="saveSchedule()">💾 Save Schedule</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MODAL: READ MORE ANNOUNCEMENT
+════════════════════════════════════════════════════════ -->
+<div class="modal" id="read-more-modal">
+  <div class="modal-head">
+    <h3 id="read-more-title">Announcement</h3>
+    <button class="btn-close" onclick="closeModal('read-more-modal')">✕</button>
+  </div>
+  <div class="modal-body">
+    <p id="read-more-body" style="line-height:1.75;color:var(--text-muted);font-size:.92rem"></p>
+  </div>
+  <div class="modal-foot">
+    <button class="btn btn-primary" onclick="closeModal('read-more-modal')">Close</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MODAL: CALENDAR DAY EVENTS
+════════════════════════════════════════════════════════ -->
+<div class="modal" id="cal-day-modal">
+  <div class="modal-head">
+    <h3>📅 Events on <span id="cal-day-title"></span></h3>
+    <button class="btn-close" onclick="closeModal('cal-day-modal')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="activity-timeline" id="cal-day-list"></div>
+  </div>
+  <div class="modal-foot">
+    <button class="btn btn-primary" onclick="closeModal('cal-day-modal')">Close</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MODAL: CONFIRM DIALOG
+════════════════════════════════════════════════════════ -->
+<div class="modal" id="confirm-modal" style="max-width:400px">
+  <div class="modal-body confirm-modal">
+    <div class="confirm-icon">🗑️</div>
+    <h3>Are you sure?</h3>
+    <p id="confirm-msg">This action cannot be undone.</p>
+    <div class="confirm-btns">
+      <button class="btn btn-secondary" id="confirm-cancel-btn">Cancel</button>
+      <button class="btn btn-danger" id="confirm-ok-btn">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     TOAST CONTAINER
+════════════════════════════════════════════════════════ -->
+<div class="toast-container" id="toast-container"></div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════════════════ -->
+<script src="data.js"></script>
+<script src="app.js"></script>
+
+<script>
+// ── Set report date ────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  const el = document.getElementById('report-date');
+  if (el) el.textContent = new Date().toLocaleDateString('en-PH', {dateStyle:'long'});
+
+  // Init doc checklist on page load
+  const docList = document.getElementById('doc-list');
+  if (docList) docList.innerHTML = buildDocChecklist({});
+});
+</script>
+
+</body>
+</html>
