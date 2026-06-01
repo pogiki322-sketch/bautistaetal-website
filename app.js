@@ -1511,13 +1511,9 @@ function updateLandingUI() {
   const landingLogo = document.getElementById('landing-logo');
   if (landingLogo) {
     if (inst === 'balli') {
-      landingLogo.textContent = 'BST';
-      landingLogo.style.background = 'linear-gradient(135deg,#0B1F4B,#1e4494)';
-      landingLogo.style.color = '#fff';
+      landingLogo.src = 'https://scontent.fmnl34-1.fna.fbcdn.net/v/t39.30808-6/710497277_1738197547605724_2837290259287634832_n.jpg?stp=dst-jpg_p526x296_tt6&_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGoTd9GuSxRKjxL-xf5zwJfk7LxX-k7k5eTsvFf6TuTl2I0N6zJmDBoOdiGfh1rkvYkbeNJuRsldFOeyZyREqGz&_nc_ohc=PTZZ4JLs5HQQ7kNvwHZgC_w&_nc_oc=Adp-QuqjPWcgTy9hLrNK700AxSUiRVU92kUj_xdEvsFnhKq4lOEF3OAWuLzxlK_qMoUtejtCxFMfRRHwZgyYC5LR&_nc_zt=23&_nc_ht=scontent.fmnl34-1.fna&_nc_gid=SoI5bhyALjXHUnXg_6zrQA&_nc_ss=7b2a8&oh=00_Af8KLJPdePfTvTvskDgEcSSCY7EUhjl_SkwYbYVWEjQxPA&oe=6A22FA19';
     } else {
-      landingLogo.textContent = 'MIF';
-      landingLogo.style.background = 'linear-gradient(135deg,#1a1a1a,#333)';
-      landingLogo.style.color = '#00FF00';
+      landingLogo.src = 'https://scontent.fmnl34-1.fna.fbcdn.net/v/t39.30808-1/343215416_626765016133491_6779899820223814162_n.jpg?stp=c47.0.371.371a_dst-jpg_s200x200_tt6&_nc_cat=105&ccb=1-7&_nc_sid=2d3e12&_nc_eui2=AeGCtztcdrT0Nuj5W0ZR4hjYexaHgK0qdQd7FoeArSp1B9SSmsvx-smzjuB2s4oUYU92SaFcAOVgEBDMNlhAVNvP&_nc_ohc=dU2seAzSzxgQ7kNvwGR9DP_&_nc_oc=AdrJmDi7V1C87FZPOzbKfI22vUfGhsfCZqgQ-RYEj-Mi3x7YtKljUbRVxvoJZgMa2QbSyVnKVMlRj-cAmlFeDU_L&_nc_zt=24&_nc_ht=scontent.fmnl34-1.fna&_nc_gid=ZMX2rn_oH1RKIhEfvGVqQg&_nc_ss=7b2a8&oh=00_Af9f7TJXZ4d_kKIo3aNP_dOhH-pE6UAgo6cbCHLCkvV6pw&oe=6A22FB9C';
     }
   }
   
